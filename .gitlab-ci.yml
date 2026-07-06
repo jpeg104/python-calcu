@@ -3,11 +3,10 @@ stages:
 
 pruebas_unitarias:
   stage: test
-  tags:
-    - windows
+  image: python:latest
   script:
     - pip install coverage
     - echo "Iniciando pruebas unitarias con cobertura..."
-    - python -m coverage run test_calculadora.py
-    - python -m coverage report
+    - coverage run test_calculadora.py
+    - coverage report
   coverage: '/TOTAL.*\s+(\d+\%)/'
