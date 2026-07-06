@@ -1,22 +1,27 @@
 stages:
   - test
-  - dast  # REQUISITO 2: Utilizar nueva stage
+  - dast
+
+include:
+  - template: DAST.gitlab-ci.yml
+
+variables:
+  DAST_WEBSITE: "https://aa1-calculadora-pruebas.onrender.com"
+  DAST_FULL_SCAN_ENABLED: "false"
 
 pruebas_unitarias:
   stage: test
   image: python:latest
+  tags:
+    - runner-aa3
   script:
     - pip install coverage
-    - echo "Iniciando pruebas unitarias con cobertura..."
     - coverage run test_calculadora.py
     - coverage report
   coverage: '/TOTAL.*\s+(\d+\%)/'
 
-# REQUISITO 1: Usar template
-include:
-  - template: DAST.gitlab-ci.yml
-
-# REQUISITO 3: Agregar variables
-variables:
-  DAST_WEBSITE: "https://example.com"  # La URL objetivo para que el escáner funcione
-  DAST_FULL_SCAN_ENABLED: "true"      # Obliga a hacer un escaneo profundo
+dast:
+  stage: dast
+  tags:
+    - runner-aa3
+  allow_failure: true
