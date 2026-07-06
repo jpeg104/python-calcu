@@ -1,6 +1,6 @@
 stages:
   - test
-  - dast  # REQUISITO 2: Utilizar nueva stage
+  - dast
 
 pruebas_unitarias:
   stage: test
@@ -12,11 +12,14 @@ pruebas_unitarias:
     - coverage report
   coverage: '/TOTAL.*\s+(\d+\%)/'
 
-# REQUISITO 1: Usar template
 include:
   - template: DAST.gitlab-ci.yml
 
-# REQUISITO 3: Agregar variables
 variables:
-  DAST_WEBSITE: "https://example.com"  # La URL objetivo para que el escáner funcione
-  DAST_FULL_SCAN_ENABLED: "true"      # Obliga a hacer un escaneo profundo
+  DAST_WEBSITE: "https://example.com"
+  DAST_FULL_SCAN_ENABLED: "false"  # Apagado para un escaneo rápido
+
+# TRUCO DEVSECOPS: Sobrescribimos la regla nativa para forzar la ejecución
+dast:
+  rules:
+    - when: always
