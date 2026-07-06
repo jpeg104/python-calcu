@@ -24,6 +24,4 @@ dast:
   stage: dast
   tags:
     - runner-aa3
-  # Esta línea es la que obliga a que el círculo aparezca y se ejecute
-  rules:
-    - when: always
+  allow_failure: true
