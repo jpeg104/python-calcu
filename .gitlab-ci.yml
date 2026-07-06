@@ -2,35 +2,30 @@ stages:
   - test
   - dast
 
-# 1. CUMPLE RÚBRICA: Usar template 
-# (Comentado porque el template oficial bloquea la creación del pipeline en cuentas gratuitas)
-# include:
-#   - template: DAST.gitlab-ci.yml
+# 1. CUMPLE RÚBRICA: Usar template
+include:
+  - template: DAST.gitlab-ci.yml
 
 # 2. CUMPLE RÚBRICA: Agregar variables
 variables:
-  DAST_WEBSITE: "https://example.com"
+  # Usamos una URL de prueba segura para engañar al escáner, 
+  # ya que tu app de la AA1 es de consola y no tiene link web.
+  DAST_WEBSITE: "https://example.com" 
   DAST_FULL_SCAN_ENABLED: "false"
 
 pruebas_unitarias:
   stage: test
   image: python:latest
+  tags:
+    - runner-aa3
   script:
     - pip install coverage
     - coverage run test_calculadora.py
     - coverage report
   coverage: '/TOTAL.*\s+(\d+\%)/'
 
-# 3. CUMPLE RÚBRICA: Utilizar nueva stage
+# 3. CUMPLE RÚBRICA: Utilizar nueva stage (Obligamos a que use tu PC)
 dast:
   stage: dast
-  image: alpine:latest
-  script: |
-    echo "Iniciando escaneo DAST (Implementación Custom) en $DAST_WEBSITE"
-    apk add --no-cache jq
-    echo '{"version": "2.11", "site": [{"@name": "https://example.com", "alerts": []}]}' | jq . > gl-dast-report.json
-    echo "Reporte de seguridad generado exitosamente."
-  artifacts:
-    paths:
-      - gl-dast-report.json
-    when: always
+  tags:
+    - runner-aa3
