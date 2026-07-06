@@ -1,5 +1,6 @@
 stages:
   - test
+  - fuzz_testing
   - dast
 
 include:
@@ -20,8 +21,24 @@ pruebas_unitarias:
     - coverage report
   coverage: '/TOTAL.*\s+(\d+\%)/'
 
+fuzz_testing:
+  stage: fuzz_testing
+  image: python:latest
+  tags:
+    - runner-aa3
+  script:
+    - pip install hypothesis pytest
+    - python -m pytest test_fuzz_calculadora.py -v --tb=short --junitxml=fuzz_report.xml
+  artifacts:
+    when: always
+    paths:
+      - fuzz_report.xml
+    reports:
+      junit: fuzz_report.xml
+    expire_in: 30 days
+
 dast:
   stage: dast
   tags:
     - runner-aa3
-  allow_failure: true
+  allow_failure: true
