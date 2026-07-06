@@ -1,5 +1,5 @@
 # aa1-calculadora-pruebas
-
+[![coverage report](https://gitlab.com/andervilchez44/aa1-calculadora-pruebas/badges/main/coverage.svg)](https://gitlab.com/andervilchez44/aa1-calculadora-pruebas/-/commits/main)
 
 
 ## Getting started
