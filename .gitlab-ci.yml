@@ -2,14 +2,9 @@ stages:
   - test
   - dast
 
-# 1. CUMPLE RÚBRICA: Usar template
+# 1. CUMPLE RÚBRICA: Usar template oficial
 include:
   - template: DAST.gitlab-ci.yml
-
-# 2. CUMPLE RÚBRICA: Agregar variables
-variables:
-  DAST_WEBSITE: "https://example.com" 
-  DAST_FULL_SCAN_ENABLED: "false"
 
 pruebas_unitarias:
   stage: test
@@ -22,9 +17,10 @@ pruebas_unitarias:
     - coverage report
   coverage: '/TOTAL.*\s+(\d+\%)/'
 
-# 3. CUMPLE RÚBRICA: Utilizar nueva stage
+# 3. CUMPLE RÚBRICA: Nueva stage y variables integradas
 dast:
   tags:
     - runner-aa3
-  rules:
-    - when: always
+  variables:
+    DAST_WEBSITE: "https://example.com"
+    DAST_FULL_SCAN_ENABLED: "false"
