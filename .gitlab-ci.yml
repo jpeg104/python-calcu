@@ -5,7 +5,6 @@ pruebas_unitarias:
   stage: test
   tags:
     - windows
-    - local
   script:
     - pip install coverage
     - echo "Iniciando pruebas unitarias con cobertura..."
