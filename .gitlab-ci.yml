@@ -1,0 +1,10 @@
+stages:
+  - test
+
+pruebas_unitarias:
+  stage: test
+  image: python:latest
+  script:
+    - echo "Iniciando las pruebas unitarias de la calculadora..."
+    - python test_calculadora.py
+    - echo "Todas las pruebas finalizaron con exito."
