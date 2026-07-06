@@ -1,25 +1,27 @@
 stages:
+  - build
   - test
+  - deploy
   - dast
-
-pruebas_unitarias:
-  stage: test
-  image: python:latest
-  script:
-    - pip install coverage
-    - echo "Iniciando pruebas unitarias con cobertura..."
-    - coverage run test_calculadora.py
-    - coverage report
-  coverage: '/TOTAL.*\s+(\d+\%)/'
 
 include:
   - template: DAST.gitlab-ci.yml
 
 variables:
   DAST_WEBSITE: "https://example.com"
-  DAST_FULL_SCAN_ENABLED: "false"  # Apagado para un escaneo rápido
+  DAST_FULL_SCAN_ENABLED: "false"
 
-# TRUCO DEVSECOPS: Sobrescribimos la regla nativa para forzar la ejecución
+pruebas_unitarias:
+  stage: test
+  image: python:latest
+  script:
+    - pip install coverage
+    - coverage run test_calculadora.py
+    - coverage report
+  coverage: '/TOTAL.*\s+(\d+\%)/'
+
+# Sobrescribimos el trabajo dast para forzar su ejecución (ignorando el bloqueo de licencia)
 dast:
+  stage: dast
   rules:
     - when: always
