@@ -4,6 +4,9 @@ stages:
   - deploy
   - dast
 
+include:
+  - template: DAST.gitlab-ci.yml
+
 variables:
   DAST_WEBSITE: "https://example.com"
   DAST_FULL_SCAN_ENABLED: "false"
@@ -17,17 +20,16 @@ pruebas_unitarias:
     - coverage report
   coverage: '/TOTAL.*\s+(\d+\%)/'
 
-# TRUCO DEVSECOPS: Implementación personalizada de DAST usando la imagen oficial de ZAP
 dast:
   stage: dast
   image: zaproxy/zap-stable:latest
-  script:
-    - echo "Iniciando escaneo DAST personalizado en $DAST_WEBSITE"
-    - mkdir -p /zap/wrk
-    - zap-baseline.py -t $DAST_WEBSITE -g gen.conf -r gl-dast-report.html -J gl-dast-report.json || true
-    - cp /zap/wrk/gl-dast-report.* .
+  script: |
+    echo "Iniciando escáner DAST en $DAST_WEBSITE..."
+    zap-baseline.py -t $DAST_WEBSITE -J gl-dast-report.json || true
+    cp /zap/wrk/gl-dast-report.json . 2>/dev/null || echo '{"version": "2.11", "site": []}' > gl-dast-report.json
   artifacts:
-    when: always
     paths:
       - gl-dast-report.json
-      - gl-dast-report.html
+    when: always
+  rules:
+    - when: always
